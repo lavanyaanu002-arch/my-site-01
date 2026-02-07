@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Marry Me 🧡</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff9800,#ff6f00);
+  overflow:hidden;
+  color:white;
+}
+
+/* COMMON SECTION */
+.section{
+  width:100vw;
+  height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+}
+.section.active{display:flex;}
+
+/* PROPOSAL */
+#proposal h1{
+  font-size:28px;
+  margin-bottom:30px;
+}
+.btn-group{
+  display:flex;
+  gap:20px;
+}
+button{
+  padding:12px 28px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:#ffb300;
+  color:white;
+  cursor:pointer;
+}
+
+/* YES BUTTON RUN */
+#yesBtn{position:relative;}
+
+/* STORY TEXT */
+.story-content h2{
+  font-size:22px;
+  margin:10px 0;
+}
+.story-content p{
+  font-size:15px;
+  line-height:1.5;
+}
+
+/* FRAME + PHOTO */
+.frame-box{
+  position:relative;
+  width:320px;
+  max-width:90vw;
+  margin:10px auto;
+}
+.frame{
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  animation:rotateFrame 25s linear infinite;
+}
+.photo{
+  width:85%;
+  margin:7.5%;
+  object-fit:contain;
+  border-radius:20px;
+  background:white;
+  position:relative;
+  z-index:1;
+}
+
+/* ROTATION */
+@keyframes rotateFrame{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* CONTINUE */
+.continue{margin-top:15px;}
+
+/* HEARTS & ROSES */
+.floating{
+  position:fixed;
+  font-size:26px;
+  animation:floatUp 3s linear forwards;
+}
+@keyframes floatUp{
+  from{bottom:0;opacity:1;}
+  to{bottom:100%;opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="section active">
+  <h1>💍 Will you marry me?</h1>
+  <div class="btn-group">
+    <button id="yesBtn">YES ❤️</button>
+    <button onclick="startStory()">NO 🙈</button>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="story" class="section">
+  <div class="story-content">
+    <h2 id="title"></h2>
+    <p id="msg"></p>
+
+    <div class="frame-box">
+      <img src="frame.png" class="frame">
+      <img id="img" class="photo">
+    </div>
+  </div>
+
+  <button class="continue" onclick="next()">Continue 🧡</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div id="finalQ" class="section">
+  <h2>
+    Life long un kooda sanda potu,<br>
+    unna happy-aa vachipen 💕<br><br>
+    Unakku ok va? 🧡
+  </h2>
+  <button onclick="finalLove()">YES 🧡</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="section">
+  <h2>You have one surprise 🎁</h2>
+  <div class="frame-box">
+    <img src="frame.png" class="frame">
+    <img src="hug doll.06 PM" class="photo">
+  </div>
+  <p>
+    Life long un kooda iruppen 🫂🧡<br>
+    Love you lots thangoooo 😘💖
+  </p>
+</div>
+
+<audio id="music" src="music.mp3.mpeg"></audio>
+
+<script>
+/* YES BUTTON RUN */
+const yesBtn=document.getElementById("yesBtn");
+let tries=0;
+yesBtn.addEventListener("mouseover",()=>{
+  if(tries<5){
+    yesBtn.style.transform=
+      `translate(${Math.random()*80-40}px,${Math.random()*60-30}px)`;
+    tries++;
+  }
+});
+yesBtn.onclick=startStory;
+
+/* NAVIGATION */
+const sections=document.querySelectorAll(".section");
+function show(id){
+ sections.forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+/* STORY DATA */
+const scenes=[
+ {
+  t:"🙏 Our First Kovil Visit",
+  m:"We met for the first time and went to Vadapalani Kovil. It is one of the most memorable moments of our life 🧡",
+  i:"kovil.jpg.jpeg"
+ },
+ {
+  t:"🎬 Our Favourite Movie",
+  m:"Our first movie together… even now those scenes stay in my mind. Laughing together and crying together 🎥💞",
+  i:"movie.jpg.jpeg"
+ },
+ {
+  t:"🤳 First Selfie Together",
+  m:"Our first selfie together in the kovil… unforgettable forever 😍",
+  i:"memories1.jpg.jpeg"
+ },
+ {
+  t:"💖 Favourite Picture",
+  m:"This picture is my favourite — yours and mine together, perfect ❤️",
+  i:"memories2.jpg.jpeg"
+ },
+ {
+  t:"🎂 Your Birthday",
+  m:"Your smile that day… I promise to protect it forever 🥹🧡",
+  i:"birthday.jpg.jpeg"
+ }
+];
+
+let step=0;
+const title=document.getElementById("title");
+const msg=document.getElementById("msg");
+const img=document.getElementById("img");
+const music=document.getElementById("music");
+
+function startStory(){
+ show("story");
+ music.play();
+ load();
+}
+
+function load(){
+ if(step<scenes.length){
+  title.innerText=scenes[step].t;
+  msg.innerText=scenes[step].m;
+  img.src=scenes[step].i;
+ }else{
+  show("finalQ");
+ }
+}
+
+function next(){
+ step++;
+ load();
+}
+
+/* FINAL LOVE EFFECT */
+function finalLove(){
+ for(let i=0;i<20;i++){
+  const e=document.createElement("div");
+  e.className="floating";
+  e.innerHTML=Math.random()>0.5?"❤️":"🌹";
+  e.style.left=Math.random()*100+"%";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),3000);
+ }
+ show("final");
+}
+</script>
+
+</body>
+</html>
